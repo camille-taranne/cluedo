@@ -1,36 +1,54 @@
 <!DOCTYPE html>
-<link rel="stylesheet" href="../styles/style.css">
+
 <html lang="fr">
-    <meta chargeset="UTF-8">
+    
     <head>
+        <link rel="stylesheet" href="../styles/style.css">
+        <meta chargeset="UTF-8">
         <title>JEU</title>
     </head>
+    <body>
     <?php
+
+    session_start();    //OBLIGATOIRE pour utiliser la variable $_SESSION
+
+
+    /* Si la solution stockée dans $_SESSION n'existe pas, alors aucune solution n'a été générée */
+    if(!isset($_SESSION['solution'])) {
+            $_SESSION['solution']['piece'] = rand(1, 8);
+            $_SESSION['solution']['personnage'] = rand(1, 6);
+            $_SESSION['solution']['arme'] = rand(1, 6);
+    }
+
+
+    /* Pièce actuelle */
+    if(isset($_GET['piece'])) $piece = $_GET['piece'];
+    else $piece = "hall";
     
     
     if ($_GET["piece"] == "hall") {
-    echo "<img src=\"./img/hall.png\" alt=\"hall\" >";
+    echo "<img src=\"../img/hall.png\" alt=\"hall\" >";
     }
     if ($_GET["piece"] == "salon") {
-    echo "<img src=\"./img/salon.png\" alt=\"salon\" >";
+    echo "<img src=\"../img/salon.png\" alt=\"salon\" >";
     }
     if ($_GET["piece"] == "biblio") {
-    echo "<img src=\"./img/biblio.png\" alt=\"biblio\" >";
+    echo "<img src=\"../img/biblio.png\" alt=\"biblio\" >";
     }
     if ($_GET["piece"] == "billard") {
-    echo "<img src=\"./img/billard.png\" alt=\"billard\" >";
+    echo "<img src=\"../img/billard.png\" alt=\"billard\" >";
     }
     if ($_GET["piece"] == "bureau") {
-    echo "<img src=\"./img/bureau.png\" alt=\"bureau\" >";
+    echo "<img src=\"../img/bureau.png\" alt=\"bureau\" >";
     }
     if ($_GET["piece"] == "veranda") {
-    echo "<img src=\"./img/veranda.png\" alt=\"veranda\" >";
+    echo "<img src=\"../img/veranda.png\" alt=\"veranda\" >";
     }
     if ($_GET["piece"] == "cuisine") {
-    echo "<img src=\"./img/cuisine.png\" alt=\"cuisine\" >";
+    echo "<img src=\"../img/cuisine.png\" alt=\"cuisine\" >";
     }
     if ($_GET["piece"] == "manger") {
-    echo "<img src=\"./img/manger.png\" alt=\"manger\" >";
+    echo "<img src=\"../img/manger.png\" alt=\"manger\" >";
     }
     
 
@@ -80,7 +98,8 @@
     
     
     ?>
-    <nav>
-        <a= href="index.php?page=hypo">Hypothèse</a>
-    </nav>
+        <nav>
+            <a href="../index.php?page=hypo">Hypothèse</a>
+        </nav>
+    </body>
 </html>
