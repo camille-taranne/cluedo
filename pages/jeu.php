@@ -24,6 +24,8 @@
     /* Pièce actuelle */
         if(isset($_GET['piece'])) $piece = $_GET['piece'];
         else $piece = "hall";
+
+        $_GET['piece'] = $piece;
     
     
         if ($_GET["piece"] == "hall") {
@@ -50,7 +52,7 @@
         if ($_GET["piece"] == "manger") {
         echo "<img src=\"../img/manger.png\" alt=\"manger\" >";
         }
-        var_dump($piece);
+        
 
         $bdd_fichier = 'cluedo.db';		//Fichier de la base de données
         
@@ -68,11 +70,7 @@
 	
 	/* Préparation de la requete et de ses paramètres */
 	    $requete = $sqlite -> prepare($sql);	
-        if ($requete === false) {
-    // Affiche l'erreur exacte retournée par SQLite
-        die("Erreur SQL : " . $sqlite->lastErrorMsg());
-        }
-        var_dump($requete);
+        
     
 	    $requete -> bindValue(':piece', $piece, SQLITE3_TEXT);
 	
